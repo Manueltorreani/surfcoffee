@@ -35,6 +35,7 @@ function OrderCard({ m, admin, onStatus }) {
     <div className={`order ${admin ? '' : 'mine'}`}>
       <div className="ol"><b>Pedido</b><span className={`pill ${st}`}>{STATUS[st]}</span></div>
       {(o.items || []).map((i, k) => <div className="ol" key={k}><span>{num(i.qty)} × {i.name}</span><span className="mono">{money(i.price * i.qty)}</span></div>)}
+      {o.descuento ? <div className="ol" style={{ color: 'var(--ok)' }}><span>Descuento delivery {o.promo_pct}%</span><span className="mono">− {money(o.descuento)}</span></div> : null}
       {o.envio ? <div className="ol muted"><span>Envío</span><span className="mono">{money(o.envio)}</span></div> : null}
       <div className="ol tot"><span>Total</span><span className="mono">{money(o.total)}</span></div>
       <div className="muted" style={{ fontSize: 13 }}>Entrega en: {o.address || '—'}{o.note ? ` · ${o.note}` : ''}</div>

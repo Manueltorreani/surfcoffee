@@ -17,6 +17,8 @@ export default function Ajustes() {
       delivery_fee: Number(f.get('delivery_fee')) || 0, delivery_open: f.get('delivery_open') === 'on',
       delivery_from: f.get('delivery_from') || null, delivery_to: f.get('delivery_to') || null,
       delivery_days: [0, 1, 2, 3, 4, 5, 6].filter((d) => f.get('d' + d) === 'on'),
+      delivery_min: Number(f.get('delivery_min')) || 0,
+      promo_pct: Math.min(90, Math.max(0, Number(f.get('promo_pct')) || 0)), promo_text: (f.get('promo_text') || '').trim() || null, promo_until: f.get('promo_until') || null,
       zone_h: parseStreets(f.get('zone_h')), zone_v: parseStreets(f.get('zone_v')), updated_at: new Date().toISOString(),
     };
     const { data: row, error } = await sb.from('settings').update(data).eq('id', 1).select().single();
@@ -52,6 +54,15 @@ export default function Ajustes() {
           {[1, 2, 3, 4, 5, 6, 0].map((d) => <label key={d} className="chk chip"><input type="checkbox" name={'d' + d} defaultChecked={days.includes(d)} /> {DAYS[d]}</label>)}
         </div>
         <label className="chk"><input type="checkbox" name="delivery_open" defaultChecked={c.delivery_open !== false} /> Delivery activo (destildalo para pausarlo aunque esté en horario)</label>
+
+        <div className="eyebrow" style={{ marginTop: 8 }}>Promo de delivery</div>
+        <p className="muted" style={{ fontSize: 13 }}>Descuento sobre los productos de los pedidos de delivery. Poné 0 para apagarla. Si cargás una fecha, se apaga sola después de ese día.</p>
+        <div className="row">
+          <label className="f">Descuento (%)<input type="text" inputMode="numeric" name="promo_pct" defaultValue={c.promo_pct ?? 0} /></label>
+          <label className="f">Válida hasta (opcional)<input type="date" name="promo_until" defaultValue={c.promo_until || ''} /></label>
+          <label className="f">Pedido mínimo delivery (ARS)<input type="text" inputMode="numeric" name="delivery_min" defaultValue={c.delivery_min ?? 0} /></label>
+        </div>
+        <label className="f">Texto de la promo<input type="text" name="promo_text" maxLength={80} defaultValue={c.promo_text || ''} placeholder="20% OFF en tu primer mes pidiendo por la web" /></label>
 
         <div className="eyebrow" style={{ marginTop: 8 }}>Zona de entrega</div>
         <p className="muted" style={{ fontSize: 13 }}>Una calle por línea, en orden de un borde al otro: <span className="mono">Nombre | altura desde | altura hasta</span>. La primera y la última son los límites. Si dejás las alturas vacías, se acepta cualquier número en esa calle.</p>

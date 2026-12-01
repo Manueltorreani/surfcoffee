@@ -512,3 +512,12 @@ label.btn.disabled{opacity:.45;pointer-events:none}
 .pts-out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(20px,4vw,40px);align-items:start}
 .pts-out .rw:first-child{border-top:0}
 @media (max-width:860px){.pts-out{grid-template-columns:1fr}}
+
+/* ---------- promo de delivery ---------- */
+.promo{display:flex;gap:14px;align-items:center;background:var(--sea-deep);color:#fff;border-radius:var(--r-m);padding:12px 16px;font-size:15px;line-height:1.4}
+.promo .muted{color:rgba(255,255,255,.75)}
+.promo-pct{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--wax);color:var(--wax-ink);font-weight:800;font-stretch:112.5%;font-style:italic;font-size:17px;line-height:.95;text-align:center;letter-spacing:-.02em}
+.promo-pct small{display:block;font-size:11px;font-style:normal;font-stretch:100%}
+.prow .pr s{opacity:.6}
+.pr-promo{color:var(--ok)}
+.promo-line{color:var(--ok);font-weight:600}

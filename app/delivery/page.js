@@ -6,7 +6,7 @@ import AuthCard from '@/components/AuthCard';
 import Chat from '@/components/Chat';
 import ZoneMap from '@/components/ZoneMap';
 import { ProductMedia, Qty } from '@/components/Products';
-import { checkAddr, deliveryState, errText, groupMenu, hoursText, money, zoneOf, zoneText } from '@/lib/utils';
+import { checkAddr, dateShort, deliveryState, discountOf, errText, groupMenu, hoursText, minOrderOf, money, promoOf, zoneOf, zoneText } from '@/lib/utils';
 
 const Check = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
 const Cross = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>;
@@ -107,10 +107,15 @@ export default function Delivery() {
   const items = Object.entries(cart).map(([id, qty]) => { const m = menu.find((x) => x.id === id && x.available); return m ? { ...m, qty } : null; }).filter(Boolean);
   const sub = items.reduce((a, i) => a + i.price * i.qty, 0);
   const envio = settings.delivery_fee || 0;
+  const promo = promoOf(settings);
+  const dto = discountOf(settings, sub);
+  const total = sub - dto + envio;
+  const minO = minOrderOf(settings);
+  const falta = minO > sub ? minO - sub : 0;
   const count = items.reduce((a, i) => a + i.qty, 0);
   const groups = groupMenu(menu.filter((i) => i.available));
-  const canSend = ds.open && items.length && chk?.ok && !busy;
-  const sendLabel = !ds.open ? 'El delivery está cerrado' : !items.length ? 'Agregá productos para pedir' : !chk?.ok ? 'Falta una dirección dentro de la zona' : busy ? 'Enviando…' : 'Enviar pedido · ' + money(sub + envio);
+  const canSend = ds.open && items.length && !falta && chk?.ok && !busy;
+  const sendLabel = !ds.open ? 'El delivery está cerrado' : !items.length ? 'Agregá productos para pedir' : falta ? `Te faltan ${money(falta)} para el mínimo` : !chk?.ok ? 'Falta una dirección dentro de la zona' : busy ? 'Enviando…' : 'Enviar pedido · ' + money(total);
 
   async function sendOrder(e) {
     e.preventDefault();
@@ -144,6 +149,12 @@ export default function Delivery() {
         <div className="sec-head">
           <h2>Armá tu pedido</h2>
         </div>
+        {promo ? (
+          <div className="promo">
+            <span className="promo-pct">{promo.pct}%<small>OFF</small></span>
+            <span><b>{promo.text}</b>{promo.until ? <span className="muted"> Hasta el {dateShort(promo.until)}.</span> : null}{minO ? <span className="muted"> Pedido mínimo {money(minO)}.</span> : null}</span>
+          </div>
+        ) : minO ? <p className="muted">Pedido mínimo para delivery: {money(minO)}.</p> : null}
         {!ds.open ? <div className="banner">{ds.why} {hoursText(settings)}. Podés escribirnos por el chat igual.</div> : null}
         <div className="order-grid">
           <div className="picks">
@@ -156,7 +167,7 @@ export default function Delivery() {
                       <ProductMedia item={i} />
                       <div style={{ minWidth: 0 }}>
                         <div className="nm">{i.name}</div>
-                        <div className="pr">{money(i.price)}</div>
+                        <div className="pr">{promo ? <><s>{money(i.price)}</s> <b className="pr-promo">{money(Math.round(i.price * (100 - promo.pct) / 100))}</b></> : money(i.price)}</div>
                       </div>
                       <Qty item={i} disabled={!ds.open} />
                     </div>
@@ -177,8 +188,10 @@ export default function Delivery() {
                     </motion.div>
                   ))}
                 </AnimatePresence>
+                {dto ? <div className="promo-line"><span>Descuento delivery {promo.pct}%</span><span>− {money(dto)}</span></div> : null}
                 {envio ? <div className="muted"><span>Envío</span><span>{money(envio)}</span></div> : null}
-                <div className="tot"><b>Total</b><b>{money(sub + envio)}</b></div>
+                <div className="tot"><b>Total</b><b>{money(total)}</b></div>
+                {falta ? <div className="muted" style={{ fontSize: 14 }}><span>Te faltan {money(falta)} para el pedido mínimo de {money(minO)}</span></div> : null}
               </motion.div>
             ) : <p className="muted">Todavía no agregaste nada. Tocá + en los productos.</p>}
 
@@ -189,7 +202,7 @@ export default function Delivery() {
             </div>
             <label className="f">Piso / depto (opcional)<input type="text" value={piso} onChange={(e) => setPiso(e.target.value)} /></label>
             <label className="f">Aclaraciones (opcional)<input type="text" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Timbre, forma de pago…" /></label>
-            <motion.button className="btn wax" disabled={!ds.open || !items.length || busy} whileTap={{ scale: 0.97 }}>{sendLabel}</motion.button>
+            <motion.button className="btn wax" disabled={!ds.open || !items.length || !!falta || busy} whileTap={{ scale: 0.97 }}>{sendLabel}</motion.button>
           </form>
         </div>
       </section>
@@ -198,7 +211,7 @@ export default function Delivery() {
         {count ? (
           <motion.div key="cb" className="cartbar mob-only" initial={{ y: 80, opacity: 0, x: '-50%' }} animate={{ y: 0, opacity: 1, x: '-50%' }} exit={{ y: 80, opacity: 0, x: '-50%' }}>
             <motion.span key={count} className="n" initial={{ scale: 0.5 }} animate={{ scale: 1 }}>{count}</motion.span>
-            <span className="t">{money(sub + envio)}</span>
+            <span className="t">{money(total)}</span>
             <button className="go" onClick={() => sumRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Ver pedido</button>
           </motion.div>
         ) : null}
