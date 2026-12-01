@@ -22,7 +22,7 @@ export default function Inbox() {
 
   return (
     <>
-      <div className="ph"><div><div className="eyebrow">Inbox</div><h2>Pedidos y mensajes</h2></div><span className="muted">{open} pedidos abiertos</span></div>
+      <div className="ph"><div><div className="eyebrow">Inbox</div><h2>Pedidos y mensajes</h2></div><span className="muted">{open === 1 ? "1 pedido abierto" : `${open} pedidos abiertos`}</span></div>
       <div className={`inbox ${conv ? 'open' : ''}`}>
         <div className="clist">
           {convs.length ? convs.map((c) => (
