@@ -57,10 +57,13 @@ export default function Delivery() {
         <div style={{ display: 'grid', gap: 10 }}>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}>Delivery</motion.h1>
           <p className="lead muted">{hoursText(settings).replace(/^Delivery: /, '')}. Pedís acá y seguís todo por el chat con el café.</p>
-          {FIRST_ORDER_GIFT ? (
+          {promoOf(settings) || FIRST_ORDER_GIFT ? (
             <div className="promo gift-strip">
-              <span className="promo-pct gift-ico" aria-hidden="true">{FIRST_ORDER_GIFT.emoji}</span>
-              <span><b>{FIRST_ORDER_GIFT.text}.</b>{promoOf(settings) ? <span className="muted"> Y además {promoOf(settings).pct}% OFF en delivery{promoOf(settings).until ? ` hasta el ${dateShort(promoOf(settings).until)}` : ''}.</span> : null}</span>
+              {promoOf(settings) ? <span className="promo-pct">{promoOf(settings).pct}%<small>OFF</small></span> : <span className="promo-pct gift-ico" aria-hidden="true">{FIRST_ORDER_GIFT.emoji}</span>}
+              <span>
+                {promoOf(settings) ? <b>{promoOf(settings).text}{promoOf(settings).until ? ` Hasta el ${dateShort(promoOf(settings).until)}.` : ''} </b> : null}
+                {FIRST_ORDER_GIFT ? <b>{FIRST_ORDER_GIFT.text}.</b> : null}
+              </span>
             </div>
           ) : null}
         </div>
