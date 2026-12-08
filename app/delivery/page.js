@@ -6,7 +6,7 @@ import AuthCard from '@/components/AuthCard';
 import Chat from '@/components/Chat';
 import ZoneMap from '@/components/ZoneMap';
 import { ProductMedia, Qty } from '@/components/Products';
-import { checkAddr, dateShort, deliveryState, discountOf, errText, groupMenu, hoursText, minOrderOf, money, promoOf, zoneOf, zoneText } from '@/lib/utils';
+import { FIRST_ORDER_GIFT, checkAddr, dateShort, deliveryState, discountOf, errText, groupMenu, hoursText, minOrderOf, money, promoOf, zoneOf, zoneText } from '@/lib/utils';
 
 const Check = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
 const Cross = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>;
@@ -57,6 +57,12 @@ export default function Delivery() {
         <div style={{ display: 'grid', gap: 10 }}>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}>Delivery</motion.h1>
           <p className="lead muted">{hoursText(settings).replace(/^Delivery: /, '')}. Pedís acá y seguís todo por el chat con el café.</p>
+          {FIRST_ORDER_GIFT ? (
+            <div className="promo gift-strip">
+              <span className="promo-pct gift-ico" aria-hidden="true">{FIRST_ORDER_GIFT.emoji}</span>
+              <span><b>{FIRST_ORDER_GIFT.text}.</b></span>
+            </div>
+          ) : null}
         </div>
         <span className={`status ${ds.open ? 'open' : 'closed'}`}>
           {ds.open ? <><span className="live" />Tomando pedidos</> : <>Cerrado ahora</>}

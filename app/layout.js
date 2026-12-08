@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next';
 import AppProvider from '@/components/AppProvider';
 import Shell from '@/components/Shell';
 import '@fontsource-variable/archivo/wdth.css';
@@ -36,6 +37,7 @@ export default function RootLayout({ children }) {
         <AppProvider>
           <Shell>{children}</Shell>
         </AppProvider>
+        <Analytics />
       </body>
     </html>
   );

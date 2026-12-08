@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useApp } from './AppProvider';
-import { STATUS, money, num, when } from '@/lib/utils';
+import { FIRST_ORDER_GIFT, STATUS, money, num, when } from '@/lib/utils';
 
 const MAX_PDF = 10 * 1024 * 1024;
 
@@ -26,7 +26,7 @@ const Clip = () => (
   </svg>
 );
 
-function OrderCard({ m, admin, onStatus }) {
+function OrderCard({ m, admin, onStatus, gift }) {
   const st = m.status || 'nuevo';
   const o = m.order_data || {};
   const flow = { nuevo: ['confirmado', 'cancelado'], confirmado: ['en_camino', 'cancelado'], en_camino: ['entregado'], entregado: [], cancelado: [] };
@@ -36,6 +36,9 @@ function OrderCard({ m, admin, onStatus }) {
       <div className="ol"><b>Pedido</b><span className={`pill ${st}`}>{STATUS[st]}</span></div>
       {(o.items || []).map((i, k) => <div className="ol" key={k}><span>{num(i.qty)} × {i.name}</span><span className="mono">{money(i.price * i.qty)}</span></div>)}
       {o.descuento ? <div className="ol" style={{ color: 'var(--ok)' }}><span>Descuento delivery {o.promo_pct}%</span><span className="mono">− {money(o.descuento)}</span></div> : null}
+      {gift && FIRST_ORDER_GIFT ? (
+        <div className={`ol gift-line ${admin ? 'admin' : ''}`}><span>{FIRST_ORDER_GIFT.emoji} {admin ? `Primer pedido: sumar ${FIRST_ORDER_GIFT.short.toLowerCase()}` : `${FIRST_ORDER_GIFT.short} (primer pedido)`}</span><span className="mono">$ 0</span></div>
+      ) : null}
       {o.envio ? <div className="ol muted"><span>Envío</span><span className="mono">{money(o.envio)}</span></div> : null}
       <div className="ol tot"><span>Total</span><span className="mono">{money(o.total)}</span></div>
       <div className="muted" style={{ fontSize: 13 }}>Entrega en: {o.address || '—'}{o.note ? ` · ${o.note}` : ''}</div>
@@ -128,8 +131,11 @@ export default function Chat({ customerId, role, title, subtitle, onBack, empty 
     if (error) toast('No se pudo cambiar el estado');
   }
 
+  // el primer pedido no cancelado del cliente lleva el regalo
+  const firstOrderId = msgs.find((x) => x.type === 'order' && x.status !== 'cancelado')?.id;
+
   function bubble(m) {
-    if (m.type === 'order') return <OrderCard key={m.id} m={m} admin={admin} onStatus={setStatus} />;
+    if (m.type === 'order') return <OrderCard key={m.id} m={m} admin={admin} onStatus={setStatus} gift={m.id === firstOrderId} />;
     if (m.type === 'status') return <div className="sys" key={m.id}>{m.text} · {when(m.created_at)}</div>;
     const mine = m.sender === role;
     if (m.type === 'file') {

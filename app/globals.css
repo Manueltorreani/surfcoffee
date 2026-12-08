@@ -521,3 +521,10 @@ label.btn.disabled{opacity:.45;pointer-events:none}
 .prow .pr s{opacity:.6}
 .pr-promo{color:var(--ok)}
 .promo-line{color:var(--ok);font-weight:600}
+/* regalo del primer pedido */
+.gift-strip{margin-top:clamp(18px,3vw,28px);text-decoration:none;color:#fff}
+.gift-strip u{text-underline-offset:3px;font-weight:700;white-space:nowrap}
+.page-head .gift-strip{margin-top:4px}
+.gift-ico{font-size:28px;font-style:normal}
+.gift-line{color:var(--ok);font-weight:600}
+.gift-line.admin{background:var(--wax);color:var(--wax-ink);border-radius:8px;padding:6px 8px;font-weight:700}

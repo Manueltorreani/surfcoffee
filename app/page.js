@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { useApp } from '@/components/AppProvider';
-import { money } from '@/lib/utils';
+import { FIRST_ORDER_GIFT, money } from '@/lib/utils';
 import { BrandPattern, Isotipo, Waves, Wordmark } from '@/components/Brand';
 import Gallery from '@/components/Gallery';
 
@@ -42,6 +42,12 @@ export default function Inicio() {
       </section>
 
       <div className="wrap">
+        {FIRST_ORDER_GIFT ? (
+          <Link className="promo gift-strip" href="/delivery">
+            <span className="promo-pct gift-ico" aria-hidden="true">{FIRST_ORDER_GIFT.emoji}</span>
+            <span><b>{FIRST_ORDER_GIFT.text}.</b> <span className="muted">Delivery por la mañana, te lo llevamos caminando.</span> <u>Pedí acá</u></span>
+          </Link>
+        ) : null}
         <section className="sec intro">
           <motion.figure className="us" initial={{ opacity: 0, y: 30, rotate: -6 }} whileInView={{ opacity: 1, y: 0, rotate: -2.5 }}
             viewport={{ once: true, margin: '-80px' }} transition={{ type: 'spring', stiffness: 70, damping: 14 }}>
