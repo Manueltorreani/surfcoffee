@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { useApp } from '@/components/AppProvider';
-import { FIRST_ORDER_GIFT, money } from '@/lib/utils';
+import { FIRST_ORDER_GIFT, dateShort, money, promoOf } from '@/lib/utils';
 import { BrandPattern, Isotipo, Waves, Wordmark } from '@/components/Brand';
 import Gallery from '@/components/Gallery';
 
@@ -15,6 +15,7 @@ export default function Inicio() {
   const mapUrl = c?.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address.replace(/\(.*\)/, '') + ', Mar del Plata')}` : null;
   const ppp = Math.max(1, c?.pesos_por_punto || 100);
   const ig = (c?.instagram || '').replace(/^@/, '').trim();
+  const promo = promoOf(c);
 
   return (
     <>
@@ -42,10 +43,14 @@ export default function Inicio() {
       </section>
 
       <div className="wrap">
-        {FIRST_ORDER_GIFT ? (
+        {promo || FIRST_ORDER_GIFT ? (
           <Link className="promo gift-strip" href="/delivery">
-            <span className="promo-pct gift-ico" aria-hidden="true">{FIRST_ORDER_GIFT.emoji}</span>
-            <span><b>{FIRST_ORDER_GIFT.text}.</b> <span className="muted">Delivery por la mañana, te lo llevamos caminando.</span> <u>Pedí acá</u></span>
+            {promo ? <span className="promo-pct">{promo.pct}%<small>OFF</small></span> : <span className="promo-pct gift-ico" aria-hidden="true">{FIRST_ORDER_GIFT.emoji}</span>}
+            <span>
+              {promo ? <b>{promo.pct}% OFF en delivery{promo.until ? ` hasta el ${dateShort(promo.until)}` : ''}. </b> : null}
+              {FIRST_ORDER_GIFT ? <b>{promo ? `${FIRST_ORDER_GIFT.emoji} Y tu primer pedido lleva ${FIRST_ORDER_GIFT.short.toLowerCase()}.` : `${FIRST_ORDER_GIFT.text}.`}</b> : null}
+              {' '}<span className="muted">Te lo llevamos caminando.</span> <u>Pedí acá</u>
+            </span>
           </Link>
         ) : null}
         <section className="sec intro">

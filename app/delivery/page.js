@@ -60,7 +60,7 @@ export default function Delivery() {
           {FIRST_ORDER_GIFT ? (
             <div className="promo gift-strip">
               <span className="promo-pct gift-ico" aria-hidden="true">{FIRST_ORDER_GIFT.emoji}</span>
-              <span><b>{FIRST_ORDER_GIFT.text}.</b></span>
+              <span><b>{FIRST_ORDER_GIFT.text}.</b>{promoOf(settings) ? <span className="muted"> Y además {promoOf(settings).pct}% OFF en delivery{promoOf(settings).until ? ` hasta el ${dateShort(promoOf(settings).until)}` : ''}.</span> : null}</span>
             </div>
           ) : null}
         </div>
