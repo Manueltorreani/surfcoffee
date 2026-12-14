@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 
+import { img } from '@/lib/img';
 // Carrusel del inicio: una tira de fotos que se desliza sola (como la línea del mar).
 // Se frena al pasar el mouse o al tocarla; tocar una foto la abre en grande.
 export default function Gallery({ photos }) {
@@ -35,7 +36,7 @@ export default function Gallery({ photos }) {
             <button key={k} type="button" className={`reel-item t${k % 4}`} onClick={() => setOpen(p.i)}
               aria-label={p.caption ? `Ver foto: ${p.caption}` : 'Ver foto'} aria-hidden={k >= base.length ? 'true' : undefined} tabIndex={k >= base.length || k >= n ? -1 : 0}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.image_url} alt="" loading="lazy" decoding="async" draggable="false" />
+              <img src={img(p.image_url, 640)} alt="" loading="lazy" decoding="async" draggable="false" />
               {p.caption ? <span className="reel-cap">{p.caption}</span> : null}
             </button>
           ))}
@@ -52,7 +53,7 @@ export default function Gallery({ photos }) {
                 drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.4}
                 onDragEnd={(_, i) => { if (i.offset.x < -80) step(1); else if (i.offset.x > 80) step(-1); }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={cur.image_url} alt={cur.caption || ''} draggable="false" />
+                <img src={img(cur.image_url, 1200, 78)} alt={cur.caption || ''} draggable="false" />
                 {cur.caption ? <figcaption>{cur.caption}</figcaption> : null}
               </motion.figure>
             </AnimatePresence>

@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useApp } from './AppProvider';
 import { money, normS } from '@/lib/utils';
 
+import { img, imgSet } from '@/lib/img';
 // ---------- ilustración para productos sin foto ----------
 // Cada categoría tiene su dibujo de línea; el fondo es arena (o espuma para lo frío).
 const ICONS = {
@@ -113,7 +114,7 @@ export function ProductMedia({ item, layoutId, children }) {
     <motion.div className="pc-media" layoutId={layoutId}>
       {item.image_url
         // eslint-disable-next-line @next/next/no-img-element
-        ? <img src={item.image_url} alt="" loading="lazy" decoding="async" />
+        ? <img src={img(item.image_url, 640)} srcSet={imgSet(item.image_url)} sizes="(max-width: 700px) 100vw, 420px" alt="" loading="lazy" decoding="async" />
         : <ProductArt item={item} />}
       {children}
     </motion.div>

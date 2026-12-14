@@ -6,6 +6,7 @@ import { FIRST_ORDER_GIFT, dateShort, money, promoOf } from '@/lib/utils';
 import { BrandPattern, Isotipo, Waves, Wordmark } from '@/components/Brand';
 import Gallery from '@/components/Gallery';
 
+import { img } from '@/lib/img';
 const rise = (d = 0) => ({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: d, ease: [0.2, 0.8, 0.2, 1] } });
 
 export default function Inicio() {
@@ -59,7 +60,7 @@ export default function Inicio() {
             <picture>
               {c?.about_image_url ? null : <source srcSet="/fotos/nosotros.webp" type="image/webp" />}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c?.about_image_url || '/fotos/nosotros.jpg'} alt={`${c?.about_title || 'Los dueños'} en la puerta de Surf Coffee`} loading="lazy" decoding="async" />
+              <img src={c?.about_image_url ? img(c.about_image_url, 1080) : '/fotos/nosotros.jpg'} alt={`${c?.about_title || 'Los dueños'} en la puerta de Surf Coffee`} loading="lazy" decoding="async" />
             </picture>
             <motion.span className="us-sticker" aria-hidden="true" initial={{ scale: 0, rotate: -40 }} whileInView={{ scale: 1, rotate: 12 }}
               viewport={{ once: true }} transition={{ type: 'spring', stiffness: 260, damping: 12, delay: 0.45 }}>

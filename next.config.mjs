@@ -15,6 +15,12 @@ const security = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // fotos del menú y la galería (Supabase) achicadas y en caché en Vercel por 31 días
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: '*.supabase.co', pathname: '/storage/v1/object/public/**' }],
+    formats: ['image/webp'],
+    minimumCacheTTL: 2678400,
+  },
   async headers() {
     return [
       { source: '/:path*', headers: security },
