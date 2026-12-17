@@ -16,6 +16,7 @@ export default function Ajustes() {
       pesos_por_punto: Number(f.get('pesos_por_punto')) || 100, welcome_points: Number(f.get('welcome_points')) || 0,
       delivery_fee: Number(f.get('delivery_fee')) || 0, delivery_open: f.get('delivery_open') === 'on',
       delivery_from: f.get('delivery_from') || null, delivery_to: f.get('delivery_to') || null,
+      delivery_from2: f.get('delivery_from2') || null, delivery_to2: f.get('delivery_to2') || null,
       delivery_days: [0, 1, 2, 3, 4, 5, 6].filter((d) => f.get('d' + d) === 'on'),
       delivery_min: Number(f.get('delivery_min')) || 0,
       promo_pct: Math.min(90, Math.max(0, Number(f.get('promo_pct')) || 0)), promo_text: (f.get('promo_text') || '').trim() || null, promo_until: f.get('promo_until') || null,
@@ -47,9 +48,14 @@ export default function Ajustes() {
 
         <div className="eyebrow" style={{ marginTop: 8 }}>Horario de delivery</div>
         <div className="row">
-          <label className="f">Desde<input type="time" name="delivery_from" defaultValue={c.delivery_from || ''} /></label>
-          <label className="f">Hasta<input type="time" name="delivery_to" defaultValue={c.delivery_to || ''} /></label>
+          <label className="f">Desde (1er turno)<input type="time" name="delivery_from" defaultValue={c.delivery_from || ''} /></label>
+          <label className="f">Hasta (1er turno)<input type="time" name="delivery_to" defaultValue={c.delivery_to || ''} /></label>
         </div>
+        <div className="row">
+          <label className="f">Desde (2º turno, opcional)<input type="time" name="delivery_from2" defaultValue={c.delivery_from2 || ''} /></label>
+          <label className="f">Hasta (2º turno)<input type="time" name="delivery_to2" defaultValue={c.delivery_to2 || ''} /></label>
+        </div>
+        <p className="muted" style={{ fontSize: 13, marginTop: -6 }}>Dejá vacío el 2º turno si hacés delivery de corrido.</p>
         <div className="chips">
           {[1, 2, 3, 4, 5, 6, 0].map((d) => <label key={d} className="chk chip"><input type="checkbox" name={'d' + d} defaultChecked={days.includes(d)} /> {DAYS[d]}</label>)}
         </div>
